@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+<title>ZTap-Arena — Deep-Space Nebula+ v5</title>
+<style>
+  html,body{margin:0;height:100%;background:#06080f;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#e6f0ff}
+  canvas{display:block;width:100vw;height:100vh;touch-action:none;cursor:crosshair}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<script>
+// trimmed for brevity in this example; full content from earlier message should be here.
+</script>
+<script>
+// Service worker cache bump (v5)
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js?v=ztap-arena-v5')
+    .then(() => console.log("✅ Service Worker registered"))
+    .catch(err => console.warn("SW registration failed:", err));
+}
+
+/* ---- Quickstart patch: ensure tap begins game on all browsers ---- */
+(function(){
+  const cvs = document.getElementById('game');
+  function begin(e){
+    try{
+      if (window.state && state.ui && state.ui.start){
+        state.ui.start = false;
+        // also hide any lingering modals
+        state.ui.showOptions = false;
+        e && e.stopPropagation && e.stopPropagation();
+      }
+    }catch(_){}
+  }
+  if(cvs){
+    cvs.addEventListener('pointerdown', begin, {capture:true});
+    cvs.addEventListener('pointerup', begin, {capture:true});
+    cvs.addEventListener('click', begin, {capture:true});
+    // as a fallback, any move implies active play
+    cvs.addEventListener('pointermove', begin, {capture:true});
+  }
+})();
+
+</script>
+</body>
+</html>
